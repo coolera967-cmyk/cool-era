@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>COOL ERA | Tienda</title>
+<style>
+:root{--gold:#d6b15c;--bg:#090909;--panel:#151515;--muted:#b9b2a2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f3e9;font-family:Arial,Helvetica,sans-serif}
+header{padding:22px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #3a3020}
+.logo{font-size:25px;font-weight:900;letter-spacing:4px;color:var(--gold)}nav a{color:#eee;text-decoration:none;margin-left:20px;font-size:14px}
+.hero{padding:70px 7% 60px;background:radial-gradient(ellipse at 80% 20%,#47391b 0,transparent 38%),linear-gradient(130deg,#151515,#090909)}
+.eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px}.hero h1{font-size:clamp(42px,8vw,82px);line-height:.95;margin:16px 0;max-width:700px}.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);max-width:520px;line-height:1.6}.cta{display:inline-block;background:var(--gold);color:#111;padding:14px 22px;border-radius:2px;text-decoration:none;font-weight:bold;margin-top:12px}
+section{padding:55px 7%}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:25px}.section-head h2{font-size:30px;margin:0}.section-head p{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.product{background:var(--panel);border:1px solid #302a1d;cursor:pointer;transition:.2s}.product:hover{transform:translateY(-4px);border-color:var(--gold)}
+.photo{height:260px;background:linear-gradient(135deg,#27231b,#111);display:grid;place-items:center;color:#8e7848;font-size:13px;letter-spacing:2px;text-align:center;padding:20px}
+.product-info{padding:17px}.product h3{margin:0 0 8px}.product p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}.price{display:block;color:var(--gold);margin-top:13px;font-weight:bold}
+.note{color:var(--muted);font-size:13px;margin-top:20px}
+footer{padding:35px 7%;border-top:1px solid #332b1c;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px}
+footer strong{color:var(--gold)}a{color:var(--gold)}
+@media(max-width:600px){header{align-items:flex-start;gap:12px;flex-direction:column}nav a{margin:0 14px 0 0}.hero{padding-top:55px}.section-head{display:block}}
+</style>
+</head>
+<body>
+<header><div class="logo">COOL ERA</div><nav><a href="#productos">Productos</a><a href="#contacto">Contacto</a></nav></header>
+<main>
+<div class="hero"><div class="eyebrow">ESTILO • ACTITUD • COOL ERA</div><h1>Tu estilo.<br><span>Tus reglas.</span></h1>
+<p>Descubre prendas y diseños con personalidad. Explora el catálogo y toca cualquier producto para escuchar nuestro miau de bienvenida.</p>
+<a class="cta" href="#productos">VER PRODUCTOS</a></div>
+<section id="productos"><div class="section-head"><h2>Catálogo</h2><p>COLECCIÓN SIGNAL OFFSET</p></div>
+<div class="grid">
+<article class="product" onclick="miau()"><div class="photo">AGREGA AQUÍ<br>LA FOTO DE TU PRODUCTO 1</div><div class="product-info"><h3>Producto 1</h3><p>Agrega aquí una descripción breve de esta prenda.</p><span class="price">Precio por confirmar</span></div></article>
+<article class="product" onclick="miau()"><div class="photo">AGREGA AQUÍ<br>LA FOTO DE TU PRODUCTO 2</div><div class="product-info"><h3>Producto 2</h3><p>Agrega aquí una descripción breve de esta prenda.</p><span class="price">Precio por confirmar</span></div></article>
+<article class="product" onclick="miau()"><div class="photo">AGREGA AQUÍ<br>LA FOTO DE TU PRODUCTO 3</div><div class="product-info"><h3>Producto 3</h3><p>Agrega aquí una descripción breve de esta prenda.</p><span class="price">Precio por confirmar</span></div></article>
+</div><p class="note">Estamos preparando más productos para ti. Envíos a todo México; opciones de envío por FedEx o Mercado Libre sujetas a confirmación.</p>
+</section>
+</main>
+<footer id="contacto"><div><strong>COOL ERA</strong><br>Gracias por visitar nuestra tienda.</div><div>Pedidos y dudas: <a href="https://wa.me/525554946795" target="_blank" rel="noopener">Contactar por WhatsApp</a></div><div>© COOL ERA</div></footer>
+<script>
+function miau(){
+ try{
+  const C=window.AudioContext||window.webkitAudioContext;const c=new C();const t=c.currentTime;
+  const osc=c.createOscillator(),gain=c.createGain();osc.type='sawtooth';
+  osc.frequency.setValueAtTime(620,t);osc.frequency.exponentialRampToValueAtTime(360,t+.16);osc.frequency.exponentialRampToValueAtTime(760,t+.32);osc.frequency.exponentialRampToValueAtTime(470,t+.55);
+  gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.13,t+.04);gain.gain.exponentialRampToValueAtTime(.0001,t+.58);
+  osc.connect(gain);gain.connect(c.destination);osc.start(t);osc.stop(t+.6);osc.onended=()=>c.close();
+ }catch(e){}
+}
+</script>
+</body></html>
